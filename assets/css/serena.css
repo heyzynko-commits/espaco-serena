@@ -118,8 +118,15 @@ p { margin: 0; }
 }
 .card > p { color: var(--texto-suave); font-size: 1rem; padding: 0 6px; }
 .card ul { list-style: none; margin: 0; padding: 0 6px; }
-.card li { padding: 7px 0; border-bottom: 1px solid var(--linha); font-size: .98rem; }
+.card li { border-bottom: 1px solid var(--linha); font-size: .98rem; }
 .card li:last-child { border-bottom: 0; }
+
+/* Cada tratamento da lista abre o painel com a explicação */
+.item-abre { appearance: none; background: none; border: 0; margin: 0; width: 100%; padding: 8px 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; cursor: pointer; font: inherit; color: var(--texto); text-align: left; line-height: 1.45; }
+.item-abre::after { content: "+"; flex: none; color: var(--bronze-texto); font-size: 1.25rem; line-height: 1; transition: transform .2s ease; }
+.item-abre:hover { color: var(--bronze-texto); }
+.item-abre:hover::after { transform: rotate(90deg); }
+.dica-trat { text-align: center; color: var(--texto-suave); max-width: 44ch; margin: -22px auto 36px; }
 .card .pilula { margin-top: auto; align-self: flex-start; margin-left: 6px; padding: 0 20px; font-size: .78rem; letter-spacing: .08em; white-space: nowrap; }
 
 /* Faixa logo depois da abertura: o que todo tratamento tem */
@@ -149,7 +156,36 @@ p { margin: 0; }
 .proc-inclui li { position: relative; padding: 6px 0 6px 20px; border-top: 1px solid var(--linha); color: var(--texto-suave); line-height: 1.5; }
 .proc-inclui li::before { content: ""; position: absolute; left: 2px; top: 15px; width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--dourado); }
 .proc-link { margin-top: auto; padding-top: 6px; color: var(--bronze-texto); font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.proc-acoes { margin-top: auto; padding-top: 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.proc-acoes .proc-link { margin: 0; padding: 0; }
+.proc-detalhe { appearance: none; background: none; cursor: pointer; font: inherit; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--bronze-texto); border: 1px solid var(--bronze-texto); border-radius: 999px; min-height: 40px; padding: 0 18px; transition: background-color .2s ease, color .2s ease; }
+.proc-detalhe:hover { background: var(--bronze-texto); color: var(--papel); }
+.proc-destaque .proc-detalhe { color: var(--dourado); border-color: var(--dourado); }
+.proc-destaque .proc-detalhe:hover { background: var(--dourado); color: var(--grafite); }
 .proc-foto { margin: 0; border-radius: var(--raio); overflow: hidden; height: 380px; }
+
+/* Painel do procedimento (janela que abre ao clicar) */
+.painel { border: 0; padding: 0; width: min(640px, calc(100% - 32px)); max-height: min(86vh, 860px); overflow-y: auto; overscroll-behavior: contain; border-radius: var(--raio); background: var(--papel); color: var(--texto); box-shadow: 0 24px 70px rgba(0, 0, 0, .3); }
+.painel::backdrop { background: rgba(30, 27, 28, .62); }
+html:has(.painel[open]) { overflow: hidden; }
+.painel-in { position: relative; padding: 30px 28px 28px; display: grid; gap: 18px; }
+.painel-fecha { position: sticky; top: 0; justify-self: end; margin: -10px -10px -48px 0; z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--linha); background: var(--papel); color: var(--grafite); font: inherit; font-size: 1.6rem; line-height: 1; cursor: pointer; }
+.painel-fecha:hover { border-color: var(--bronze-texto); color: var(--bronze-texto); }
+.painel-corpo { display: grid; gap: 10px; }
+.info-cat { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--bronze-texto); padding-right: 52px; }
+.painel h3 { font-size: clamp(1.45rem, 1.1rem + 1.4vw, 2rem); line-height: 1.15; letter-spacing: .04em; text-transform: uppercase; color: var(--bronze); padding-right: 40px; text-wrap: balance; }
+.info-resumo { font-size: 1.06rem; margin-top: 4px; }
+.painel h4 { font-weight: 400; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--bronze-texto); margin: 14px 0 2px; }
+.painel-corpo > p:not(.info-resumo) { color: var(--texto-suave); }
+.painel-nota { font-size: .95rem; color: var(--texto-suave); background: var(--areia); border-radius: 14px; padding: 14px 16px; }
+.painel-nota:empty { display: none; }
+.pilula-escura { background: var(--grafite); border-color: var(--grafite); color: var(--papel); }
+.pilula-escura:hover { background: var(--bronze-texto); border-color: var(--bronze-texto); color: var(--papel); }
+.painel-whats { width: 100%; }
+@media (max-width: 719px) {
+  .painel { width: 100%; max-width: 100%; margin: auto 0 0; max-height: 90svh; border-radius: 22px 22px 0 0; }
+  .painel-in { padding: 26px 20px 24px; }
+}
 .proc-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
 
 /* Como funciona o atendimento: os passos em fundo claro */
@@ -237,7 +273,7 @@ p { margin: 0; }
   .proc-grade { grid-template-columns: 1.25fr 1fr 1fr .9fr; gap: 20px; }
   .proc-destaque { grid-column: 1; grid-row: 1 / span 2; justify-content: center; padding: 40px 34px; }
   .proc-destaque h3 { font-size: 1.5rem; }
-  .proc-destaque .proc-link { margin-top: 12px; }
+  .proc-destaque .proc-acoes { margin-top: 12px; }
   .proc-foto { grid-column: 4; grid-row: 1 / span 2; height: auto; }
   .atendimento { padding: 96px 0; }
   .passos-claro { grid-template-columns: repeat(4, 1fr); }

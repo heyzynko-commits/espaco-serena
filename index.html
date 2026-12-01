@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alice&family=Allura&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/serena.css?v=13">
+<link rel="stylesheet" href="assets/css/serena.css?v=14">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -115,7 +115,7 @@
             <li>Refinamento depois de 30 dias</li>
             <li>Home care com gloss labial e compressa fria</li>
           </ul>
-          <a class="proc-link" href="https://wa.me/5519990183999?text=Oi!%20Vim%20pelo%20site%20e%20quero%20saber%20do%20preenchimento%20labial">Quero saber do preenchimento</a>
+          <div class="proc-acoes"><button type="button" class="proc-detalhe" data-info="labial" aria-haspopup="dialog">Ver detalhes</button><a class="proc-link" href="https://wa.me/5519990183999?text=Oi!%20Vim%20pelo%20site%20e%20quero%20saber%20do%20preenchimento%20labial">Quero saber do preenchimento</a></div>
         </article>
         <figure class="proc-foto">
           <img src="assets/img/fotos/botox.jpg" alt="Aplicação de toxina botulínica na testa de uma paciente" width="800" height="1200" loading="lazy">
@@ -129,7 +129,7 @@
             <li>Até 100 unidades</li>
             <li>Refinamento entre 15 e 21 dias</li>
           </ul>
-          <a class="proc-link" href="https://wa.me/5519990183999?text=Oi!%20Vim%20pelo%20site%20e%20quero%20saber%20do%20botox">Quero saber do botox</a>
+          <div class="proc-acoes"><button type="button" class="proc-detalhe" data-info="botox" aria-haspopup="dialog">Ver detalhes</button><a class="proc-link" href="https://wa.me/5519990183999?text=Oi!%20Vim%20pelo%20site%20e%20quero%20saber%20do%20botox">Quero saber do botox</a></div>
         </article>
         <article class="proc">
           <h3>Bioestimulador de colágeno</h3>
@@ -139,7 +139,7 @@
             <li>Técnica que respeita a anatomia do rosto</li>
             <li>Produto com registro na ANVISA</li>
           </ul>
-          <a class="proc-link" href="https://wa.me/5519990183999?text=Oi!%20Vim%20pelo%20site%20e%20quero%20saber%20do%20bioestimulador">Quero saber do bioestimulador</a>
+          <div class="proc-acoes"><button type="button" class="proc-detalhe" data-info="bioestimulador" aria-haspopup="dialog">Ver detalhes</button><a class="proc-link" href="https://wa.me/5519990183999?text=Oi!%20Vim%20pelo%20site%20e%20quero%20saber%20do%20bioestimulador">Quero saber do bioestimulador</a></div>
         </article>
         <article class="proc">
           <h3>Ultrassom microfocado</h3>
@@ -148,7 +148,7 @@
             <li>Consulta prévia com a Bárbara</li>
             <li>Acompanhamento depois da sessão</li>
           </ul>
-          <a class="proc-link" href="https://wa.me/5519990183999?text=Oi!%20Vim%20pelo%20site%20e%20quero%20saber%20do%20ultrassom%20microfocado">Quero saber do ultrassom</a>
+          <div class="proc-acoes"><button type="button" class="proc-detalhe" data-info="ultrassom" aria-haspopup="dialog">Ver detalhes</button><a class="proc-link" href="https://wa.me/5519990183999?text=Oi!%20Vim%20pelo%20site%20e%20quero%20saber%20do%20ultrassom%20microfocado">Quero saber do ultrassom</a></div>
         </article>
         <article class="proc">
           <h3>Limpeza de pele profunda</h3>
@@ -158,7 +158,7 @@
             <li>Alta frequência e peeling ultrassônico</li>
             <li>Hidratação profunda</li>
           </ul>
-          <a class="proc-link" href="https://wa.me/5519990183999?text=Oi!%20Vim%20pelo%20site%20e%20quero%20saber%20da%20limpeza%20de%20pele">Quero saber da limpeza de pele</a>
+          <div class="proc-acoes"><button type="button" class="proc-detalhe" data-info="limpeza" aria-haspopup="dialog">Ver detalhes</button><a class="proc-link" href="https://wa.me/5519990183999?text=Oi!%20Vim%20pelo%20site%20e%20quero%20saber%20da%20limpeza%20de%20pele">Quero saber da limpeza de pele</a></div>
         </article>
       </div>
     </div>
@@ -167,21 +167,25 @@
   <section class="tratamentos textura" id="tratamentos">
     <div class="wrap">
       <h2 class="titulo titulo-centro">Todos os tratamentos</h2>
+      <p class="dica-trat">Toque em cada tratamento pra ver o que é, pra que é indicado e como é feito.</p>
     </div>
     <div class="cards">
       <article class="card">
         <div class="card-foto"><img src="assets/img/fotos/injetaveis.jpg" alt="Aplicação de preenchimento nos lábios" width="1000" height="750" loading="lazy"><h3>Injetáveis</h3></div>
         <p>Pra prevenir e suavizar os sinais do tempo, sempre com a avaliação da Bárbara antes.</p>
         <ul>
-          <li>Toxina botulínica (botox)</li>
-          <li>Preenchimento labial e Hydra Gloss Lips</li>
-          <li>Preenchedores com ácido hialurônico</li>
-          <li>Bioestimulador de colágeno</li>
-          <li>Skinbooster</li>
-          <li>Fios de PDO</li>
-          <li>Harmonização facial</li>
-          <li>PRP e intradermoterapia</li>
-          <li>Microvasos (PEIM)</li>
+          <li><button type="button" class="item-abre" data-info="botox" aria-haspopup="dialog">Toxina botulínica (botox)</button></li>
+          <li><button type="button" class="item-abre" data-info="labial" aria-haspopup="dialog">Preenchimento labial</button></li>
+          <li><button type="button" class="item-abre" data-info="hydragloss" aria-haspopup="dialog">Hydra Gloss Lips</button></li>
+          <li><button type="button" class="item-abre" data-info="preenchedores" aria-haspopup="dialog">Preenchedores com ácido hialurônico</button></li>
+          <li><button type="button" class="item-abre" data-info="bioestimulador" aria-haspopup="dialog">Bioestimulador de colágeno</button></li>
+          <li><button type="button" class="item-abre" data-info="skinbooster" aria-haspopup="dialog">Skinbooster</button></li>
+          <li><button type="button" class="item-abre" data-info="fios" aria-haspopup="dialog">Fios de PDO</button></li>
+          <li><button type="button" class="item-abre" data-info="harmonizacao" aria-haspopup="dialog">Harmonização facial</button></li>
+          <li><button type="button" class="item-abre" data-info="prp" aria-haspopup="dialog">PRP</button></li>
+          <li><button type="button" class="item-abre" data-info="intradermo" aria-haspopup="dialog">Intradermoterapia</button></li>
+          <li><button type="button" class="item-abre" data-info="peim" aria-haspopup="dialog">Microvasos (PEIM)</button></li>
+          <li><button type="button" class="item-abre" data-info="hialuronidase" aria-haspopup="dialog">Hialuronidase</button></li>
         </ul>
         <a class="pilula" href="https://wa.me/5519990183999?text=Oi!%20Vim%20pelo%20site%20e%20quero%20saber%20dos%20injet%C3%A1veis">Agendar injetáveis</a>
       </article>
@@ -189,13 +193,14 @@
         <div class="card-foto"><img src="assets/img/fotos/rosto.jpg" alt="Profissional fazendo tratamento facial" width="800" height="600" loading="lazy"><h3>Rosto</h3></div>
         <p>Pele limpa, hidratada e com viço, com o protocolo certo pro seu tipo de pele.</p>
         <ul>
-          <li>Limpeza de pele profunda</li>
-          <li>Hidratação facial profunda</li>
-          <li>Peelings químicos</li>
-          <li>Microagulhamento com drug delivery</li>
-          <li>Ultrassom microfocado</li>
-          <li>Radiofrequência facial e Lavieen</li>
-          <li>Ledterapia facial e capilar</li>
+          <li><button type="button" class="item-abre" data-info="limpeza" aria-haspopup="dialog">Limpeza de pele profunda</button></li>
+          <li><button type="button" class="item-abre" data-info="hidratacao" aria-haspopup="dialog">Hidratação facial profunda</button></li>
+          <li><button type="button" class="item-abre" data-info="peeling" aria-haspopup="dialog">Peelings químicos</button></li>
+          <li><button type="button" class="item-abre" data-info="microagulhamento" aria-haspopup="dialog">Microagulhamento com drug delivery</button></li>
+          <li><button type="button" class="item-abre" data-info="ultrassom" aria-haspopup="dialog">Ultrassom microfocado</button></li>
+          <li><button type="button" class="item-abre" data-info="rffacial" aria-haspopup="dialog">Radiofrequência facial</button></li>
+          <li><button type="button" class="item-abre" data-info="lavieen" aria-haspopup="dialog">Lavieen</button></li>
+          <li><button type="button" class="item-abre" data-info="led" aria-haspopup="dialog">Ledterapia facial e capilar</button></li>
         </ul>
         <a class="pilula" href="https://wa.me/5519990183999?text=Oi!%20Vim%20pelo%20site%20e%20quero%20agendar%20um%20tratamento%20de%20rosto">Agendar rosto</a>
       </article>
@@ -203,11 +208,11 @@
         <div class="card-foto"><img src="assets/img/fotos/corpo.jpg" alt="Massagem nas costas" width="800" height="600" loading="lazy"><h3>Corpo e massagens</h3></div>
         <p>Pra desinchar, modelar ou só relaxar depois de uma semana corrida.</p>
         <ul>
-          <li>Drenagem linfática</li>
-          <li>Massagem modeladora</li>
-          <li>Massagem relaxante</li>
-          <li>Hidrolipoclasia não aspirativa</li>
-          <li>Radiofrequência corporal</li>
+          <li><button type="button" class="item-abre" data-info="drenagem" aria-haspopup="dialog">Drenagem linfática</button></li>
+          <li><button type="button" class="item-abre" data-info="modeladora" aria-haspopup="dialog">Massagem modeladora</button></li>
+          <li><button type="button" class="item-abre" data-info="relaxante" aria-haspopup="dialog">Massagem relaxante</button></li>
+          <li><button type="button" class="item-abre" data-info="hidrolipo" aria-haspopup="dialog">Hidrolipoclasia não aspirativa</button></li>
+          <li><button type="button" class="item-abre" data-info="rfcorporal" aria-haspopup="dialog">Radiofrequência corporal</button></li>
         </ul>
         <a class="pilula" href="https://wa.me/5519990183999?text=Oi!%20Vim%20pelo%20site%20e%20quero%20agendar%20um%20tratamento%20de%20corpo%20ou%20massagem">Agendar corpo</a>
       </article>
@@ -215,11 +220,11 @@
         <div class="card-foto"><img src="assets/img/fotos/sobrancelhas.jpg" alt="Profissional fazendo design de sobrancelha" width="800" height="600" loading="lazy"><h3>Sobrancelhas e lábios</h3></div>
         <p>Com a Sabrina, do design à micropigmentação, pra valorizar o seu rosto.</p>
         <ul>
-          <li>Design de sobrancelhas</li>
-          <li>Design com henna</li>
-          <li>Brow lamination</li>
-          <li>Micropigmentação de sobrancelhas</li>
-          <li>Micropigmentação labial</li>
+          <li><button type="button" class="item-abre" data-info="design" aria-haspopup="dialog">Design de sobrancelhas</button></li>
+          <li><button type="button" class="item-abre" data-info="henna" aria-haspopup="dialog">Design com henna</button></li>
+          <li><button type="button" class="item-abre" data-info="brow" aria-haspopup="dialog">Brow lamination</button></li>
+          <li><button type="button" class="item-abre" data-info="micro-sobrancelha" aria-haspopup="dialog">Micropigmentação de sobrancelhas</button></li>
+          <li><button type="button" class="item-abre" data-info="micro-labial" aria-haspopup="dialog">Micropigmentação labial</button></li>
         </ul>
         <a class="pilula" href="https://wa.me/5519990183999?text=Oi!%20Vim%20pelo%20site%20e%20quero%20agendar%20sobrancelha%20ou%20micropigmenta%C3%A7%C3%A3o">Agendar sobrancelha</a>
       </article>
@@ -227,11 +232,11 @@
         <div class="card-foto"><img src="assets/img/fotos/unhas.jpg" alt="Manicure fazendo as unhas de uma cliente" width="800" height="600" loading="lazy"><h3>Esmalteria</h3></div>
         <p>Mãos e pés bem cuidados, com hora marcada e sem pressa.</p>
         <ul>
-          <li>Manicure</li>
-          <li>Pedicure</li>
-          <li>Spa das mãos</li>
-          <li>Spa dos pés</li>
-          <li>Plástica dos pés</li>
+          <li><button type="button" class="item-abre" data-info="manicure" aria-haspopup="dialog">Manicure</button></li>
+          <li><button type="button" class="item-abre" data-info="pedicure" aria-haspopup="dialog">Pedicure</button></li>
+          <li><button type="button" class="item-abre" data-info="spa-maos" aria-haspopup="dialog">Spa das mãos</button></li>
+          <li><button type="button" class="item-abre" data-info="spa-pes" aria-haspopup="dialog">Spa dos pés</button></li>
+          <li><button type="button" class="item-abre" data-info="plastica-pes" aria-haspopup="dialog">Plástica dos pés</button></li>
         </ul>
         <a class="pilula" href="https://wa.me/5519990183999?text=Oi!%20Vim%20pelo%20site%20e%20quero%20agendar%20a%20esmalteria">Agendar esmalteria</a>
       </article>
@@ -341,6 +346,348 @@
     </div>
   </section>
 
+  <div class="infos" hidden>
+    <article id="info-botox" data-nome="Toxina botulínica (botox)" data-quem="barbara">
+      <span class="info-cat">Injetáveis</span>
+      <h3>Toxina botulínica (botox)</h3>
+      <p class="info-resumo">Técnica com comprovação científica que relaxa os músculos responsáveis pelas linhas de expressão. Evita que elas se aprofundem e deixa o rosto com aparência mais descansada e natural.</p>
+      <h4>Pra que é indicado</h4>
+      <ul class="proc-inclui"><li>Linhas da testa</li><li>Linhas entre as sobrancelhas</li><li>Pés de galinha, na lateral dos olhos</li><li>Prevenção, antes de as linhas ficarem marcadas</li></ul>
+      <h4>Como é feito</h4>
+      <p>A Bárbara aplica pequenas quantidades com microinjeções, nos pontos definidos na consulta. Os primeiros efeitos aparecem em poucos dias, e o resultado completo em até 15 dias.</p>
+      <h4>O que está incluso</h4>
+      <ul class="proc-inclui"><li>Consulta prévia com a Bárbara</li><li>Aplicação no terço superior do rosto, até 100 unidades</li><li>Refinamento entre 15 e 21 dias</li><li>Acompanhamento</li></ul>
+    </article>
+    <article id="info-labial" data-nome="Preenchimento labial" data-quem="barbara">
+      <span class="info-cat">Injetáveis</span>
+      <h3>Preenchimento labial</h3>
+      <p class="info-resumo">Aplicação de ácido hialurônico nos lábios. Não serve só pra dar volume: define o contorno, corrige assimetrias, suaviza as linhas ao redor da boca e melhora a hidratação dos lábios.</p>
+      <h4>Pra que é indicado</h4>
+      <ul class="proc-inclui"><li>Lábios finos ou com pouco volume</li><li>Contorno pouco definido</li><li>Assimetria entre os lábios</li><li>Linhas ao redor da boca, o famoso código de barras</li><li>Lábios ressecados</li></ul>
+      <h4>Como é feito</h4>
+      <p>O ácido hialurônico é aplicado com agulha ou cânula, em 0,5 ml ou 1 ml, conforme o que for combinado na consulta. É uma substância que já existe no corpo, usada aqui numa versão de alta qualidade, com registro na ANVISA.</p>
+      <h4>O que está incluso</h4>
+      <ul class="proc-inclui"><li>Consulta prévia com a Bárbara</li><li>Ácido hialurônico com registro na ANVISA</li><li>Refinamento depois de 30 dias</li><li>Home care com gloss labial e compressa fria</li><li>Acompanhamento</li></ul>
+    </article>
+    <article id="info-hydragloss" data-nome="Hydra Gloss Lips" data-quem="barbara">
+      <span class="info-cat">Injetáveis</span>
+      <h3>Hydra Gloss Lips</h3>
+      <p class="info-resumo">Hidratação profunda e rejuvenescimento dos lábios, sem mudar o formato. Melhora a textura e o brilho e deixa os lábios mais macios.</p>
+      <h4>Pra que é indicado</h4>
+      <ul class="proc-inclui"><li>Lábios ressecados ou opacos</li><li>Quem quer lábios mais hidratados sem ganhar volume</li><li>Complemento do preenchimento labial</li></ul>
+      <h4>Como é feito</h4>
+      <p>Ativos hidratantes e regeneradores são aplicados direto nos lábios, com auxílio de equipamento. O número de sessões depende de cada caso.</p>
+      <h4>O que está incluso</h4>
+      <ul class="proc-inclui"><li>Consulta prévia com a Bárbara</li><li>Acompanhamento</li></ul>
+    </article>
+    <article id="info-preenchedores" data-nome="Preenchedores com ácido hialurônico" data-quem="barbara">
+      <span class="info-cat">Injetáveis</span>
+      <h3>Preenchedores com ácido hialurônico</h3>
+      <p class="info-resumo">Ácido hialurônico aplicado pra devolver volume, definir contornos e suavizar sulcos e linhas, respeitando as proporções do seu rosto.</p>
+      <h4>Pra que é indicado</h4>
+      <ul class="proc-inclui"><li>Perda de volume com o tempo</li><li>Sulcos e linhas marcadas</li><li>Contorno do rosto, do queixo e da mandíbula</li><li>Áreas definidas na avaliação</li></ul>
+      <h4>Como é feito</h4>
+      <p>Aplicado com agulha ou cânula, só nas áreas combinadas na consulta. O produto tem registro na ANVISA e é absorvido pelo corpo com o tempo.</p>
+      <h4>O que está incluso</h4>
+      <ul class="proc-inclui"><li>Consulta prévia com a Bárbara</li><li>Produto com registro na ANVISA</li><li>Acompanhamento</li></ul>
+    </article>
+    <article id="info-bioestimulador" data-nome="Bioestimulador de colágeno" data-quem="barbara">
+      <span class="info-cat">Injetáveis</span>
+      <h3>Bioestimulador de colágeno</h3>
+      <p class="info-resumo">Estimula a produção natural de colágeno e melhora a firmeza, o contorno e a textura da pele ao longo do tempo, com resultado progressivo e natural.</p>
+      <h4>Pra que é indicado</h4>
+      <ul class="proc-inclui"><li>Flacidez leve a moderada</li><li>Perda de firmeza e de contorno</li><li>Linhas finas e textura irregular</li><li>Prevenção do envelhecimento da pele</li></ul>
+      <h4>Como é feito</h4>
+      <p>O produto é injetado em pontos estratégicos, com técnica que respeita a anatomia do rosto. Pode ser feito em uma ou mais sessões, conforme a avaliação.</p>
+      <h4>O que está incluso</h4>
+      <ul class="proc-inclui"><li>Consulta prévia com a Bárbara</li><li>Produto com registro na ANVISA</li><li>Acompanhamento</li></ul>
+    </article>
+    <article id="info-skinbooster" data-nome="Skinbooster" data-quem="barbara">
+      <span class="info-cat">Injetáveis</span>
+      <h3>Skinbooster</h3>
+      <p class="info-resumo">Injetável à base de ácido hialurônico que forma uma reserva de água dentro da pele. Aumenta a hidratação de dentro pra fora e devolve maciez e viço.</p>
+      <h4>Pra que é indicado</h4>
+      <ul class="proc-inclui"><li>Pele desidratada ou opaca</li><li>Linhas finas</li><li>Pele sem viço</li><li>Melhora da qualidade da pele</li></ul>
+      <h4>Como é feito</h4>
+      <p>Microinjeções distribuídas pela área tratada. O resultado varia conforme o tipo de pele e o produto escolhido na consulta.</p>
+      <h4>O que está incluso</h4>
+      <ul class="proc-inclui"><li>Consulta prévia com a Bárbara</li><li>Produto com registro na ANVISA</li><li>Acompanhamento</li></ul>
+    </article>
+    <article id="info-fios" data-nome="Fios de PDO" data-quem="barbara">
+      <span class="info-cat">Injetáveis</span>
+      <h3>Fios de PDO</h3>
+      <p class="info-resumo">Fios lisos e fio filler de PDO, um material compatível com o corpo e totalmente absorvível. Estimulam a produção de colágeno e melhoram a firmeza, a textura e a qualidade da pele.</p>
+      <h4>Pra que é indicado</h4>
+      <ul class="proc-inclui"><li>Flacidez leve</li><li>Pele sem firmeza</li><li>Rejuvenescimento progressivo</li></ul>
+      <h4>Como é feito</h4>
+      <p>Os fios são colocados sob a pele com agulhas finas, nas áreas definidas na consulta, e o corpo absorve o material com o tempo.</p>
+      <h4>O que está incluso</h4>
+      <ul class="proc-inclui"><li>Consulta prévia com a Bárbara</li><li>Acompanhamento</li></ul>
+    </article>
+    <article id="info-harmonizacao" data-nome="Harmonização facial" data-quem="barbara">
+      <span class="info-cat">Injetáveis</span>
+      <h3>Harmonização facial</h3>
+      <p class="info-resumo">Um plano de tratamento pro rosto todo, que combina procedimentos como toxina botulínica, preenchedores, bioestimulador e fios pra equilibrar as proporções de um jeito natural.</p>
+      <h4>Pra que é indicado</h4>
+      <ul class="proc-inclui"><li>Quem quer um resultado harmônico, e não só tratar uma área</li><li>Assimetrias e desproporções</li><li>Rejuvenescimento do rosto como um todo</li></ul>
+      <h4>Como é feito</h4>
+      <p>Começa na consulta prévia, em que a Bárbara analisa o seu rosto e monta o plano com você. Os procedimentos podem ser feitos numa sessão só ou em etapas.</p>
+      <h4>O que está incluso</h4>
+      <ul class="proc-inclui"><li>Consulta prévia e plano feito pra você</li><li>Produtos com registro na ANVISA</li><li>Acompanhamento</li></ul>
+    </article>
+    <article id="info-prp" data-nome="PRP (plasma rico em plaquetas)" data-quem="barbara">
+      <span class="info-cat">Injetáveis</span>
+      <h3>PRP (plasma rico em plaquetas)</h3>
+      <p class="info-resumo">Tratamento feito com o seu próprio sangue. O plasma, rico em fatores de crescimento, é concentrado e reaplicado na pele pra estimular a regeneração.</p>
+      <h4>Pra que é indicado</h4>
+      <ul class="proc-inclui"><li>Pele que precisa de estímulo e regeneração</li><li>Pele sem viço e com textura irregular</li><li>Rejuvenescimento</li></ul>
+      <h4>Como é feito</h4>
+      <p>Uma pequena quantidade de sangue é coletada e centrifugada pra separar as plaquetas. O plasma volta pra pele com injeções ou microagulhamento. O resultado é progressivo, porque depende da resposta do seu organismo.</p>
+      <h4>O que está incluso</h4>
+      <ul class="proc-inclui"><li>Consulta prévia com a Bárbara</li><li>Acompanhamento</li></ul>
+    </article>
+    <article id="info-intradermo" data-nome="Intradermoterapia" data-quem="barbara">
+      <span class="info-cat">Injetáveis</span>
+      <h3>Intradermoterapia</h3>
+      <p class="info-resumo">Aplicação de ativos direto na área que precisa de tratamento, no rosto, no corpo ou no couro cabeludo. Os ativos são escolhidos pra cada objetivo.</p>
+      <h4>Pra que é indicado</h4>
+      <ul class="proc-inclui"><li>Gordura localizada e celulite</li><li>Flacidez e estrias</li><li>Manchas e cicatrizes de acne</li><li>Queda de cabelo</li></ul>
+      <h4>Como é feito</h4>
+      <p>Microinjeções com os ativos indicados na consulta. O resultado é progressivo e começa a aparecer cerca de 20 dias depois de cada aplicação.</p>
+      <h4>O que está incluso</h4>
+      <ul class="proc-inclui"><li>Consulta prévia com a Bárbara</li><li>Acompanhamento</li></ul>
+    </article>
+    <article id="info-peim" data-nome="Microvasos (PEIM)" data-quem="barbara">
+      <span class="info-cat">Injetáveis</span>
+      <h3>Microvasos (PEIM)</h3>
+      <p class="info-resumo">Procedimento injetável pros vasinhos aparentes nas pernas. Uma solução de glicose é aplicada dentro deles e leva o corpo a absorver o vasinho.</p>
+      <h4>Pra que é indicado</h4>
+      <ul class="proc-inclui"><li>Microvasos e vasinhos finos nas pernas</li></ul>
+      <h4>Como é feito</h4>
+      <p>Microinjeções de glicose dentro dos vasinhos, com anestésico em creme se precisar. Depois, é importante evitar sol e calor, como praia, piscina e sauna, por pelo menos 7 dias.</p>
+      <h4>O que está incluso</h4>
+      <ul class="proc-inclui"><li>Consulta prévia com a Bárbara</li><li>Acompanhamento</li></ul>
+    </article>
+    <article id="info-hialuronidase" data-nome="Hialuronidase" data-quem="barbara">
+      <span class="info-cat">Injetáveis</span>
+      <h3>Hialuronidase</h3>
+      <p class="info-resumo">Enzima que dissolve o ácido hialurônico. É usada pra corrigir ou desfazer um preenchimento, devolvendo a aparência natural da área.</p>
+      <h4>Pra que é indicado</h4>
+      <ul class="proc-inclui"><li>Preenchimento em excesso ou irregular</li><li>Correção de preenchimento feito antes</li></ul>
+      <h4>Como é feito</h4>
+      <p>Pequenas quantidades são aplicadas na área, com anestesia local. Em alguns casos é preciso mais de uma sessão, e a Bárbara acompanha a evolução.</p>
+      <h4>O que está incluso</h4>
+      <ul class="proc-inclui"><li>Consulta prévia com a Bárbara</li><li>Acompanhamento</li></ul>
+    </article>
+    <article id="info-limpeza" data-nome="Limpeza de pele profunda" data-quem="barbara">
+      <span class="info-cat">Rosto</span>
+      <h3>Limpeza de pele profunda</h3>
+      <p class="info-resumo">Vai além da estética. Remove impurezas e células mortas, controla a oleosidade e desobstrui os poros, preparando a pele pra absorver melhor os outros tratamentos.</p>
+      <h4>Pra que é indicado</h4>
+      <ul class="proc-inclui"><li>Todo tipo de pele: seca, normal, oleosa e mista</li><li>Cravos e poros obstruídos</li><li>Pele opaca</li><li>Rosto, colo e costas</li></ul>
+      <h4>Como é feito</h4>
+      <p>Segue etapas bem definidas: higienização, esfoliação, extração dos cravos, alta frequência, peeling ultrassônico e hidratação profunda pra finalizar.</p>
+      <h4>O que está incluso</h4>
+      <ul class="proc-inclui"><li>Consulta prévia com a Bárbara</li><li>Alta frequência e peeling ultrassônico</li><li>Hidratação profunda</li><li>Acompanhamento</li></ul>
+    </article>
+    <article id="info-hidratacao" data-nome="Hidratação facial profunda" data-quem="barbara">
+      <span class="info-cat">Rosto</span>
+      <h3>Hidratação facial profunda</h3>
+      <p class="info-resumo">Repõe a água da pele com ativos hidratantes e devolve maciez, conforto e viço.</p>
+      <h4>Pra que é indicado</h4>
+      <ul class="proc-inclui"><li>Pele ressecada ou desidratada</li><li>Pele opaca e sem brilho</li><li>Depois de sol, frio ou ar-condicionado</li><li>Complemento de outros tratamentos</li></ul>
+      <h4>Como é feito</h4>
+      <p>Higienização da pele e aplicação de ativos hidratantes escolhidos pro seu tipo de pele.</p>
+      <h4>O que está incluso</h4>
+      <ul class="proc-inclui"><li>Consulta prévia com a Bárbara</li><li>Acompanhamento</li></ul>
+    </article>
+    <article id="info-peeling" data-nome="Peelings químicos" data-quem="barbara">
+      <span class="info-cat">Rosto</span>
+      <h3>Peelings químicos</h3>
+      <p class="info-resumo">Aplicação de ácidos que promovem a renovação das células da pele. Melhora a textura e o viço e ajuda a reduzir manchas e marcas.</p>
+      <h4>Pra que é indicado</h4>
+      <ul class="proc-inclui"><li>Manchas</li><li>Cicatrizes e marcas de acne</li><li>Textura irregular</li><li>Rejuvenescimento</li></ul>
+      <h4>Como é feito</h4>
+      <p>O ácido é escolhido conforme o seu tipo de pele e o objetivo. Em geral são pelo menos 3 sessões, com 15 dias de intervalo. Depois, a pele pode descamar e fica mais sensível ao sol.</p>
+      <h4>O que está incluso</h4>
+      <ul class="proc-inclui"><li>Consulta prévia com a Bárbara</li><li>Acompanhamento</li></ul>
+    </article>
+    <article id="info-microagulhamento" data-nome="Microagulhamento com drug delivery" data-quem="barbara">
+      <span class="info-cat">Rosto</span>
+      <h3>Microagulhamento com drug delivery</h3>
+      <p class="info-resumo">Uma caneta com microagulhas cria pequenos canais na pele, que estimulam a produção de colágeno e ajudam os ativos aplicados junto, o drug delivery, a penetrar melhor.</p>
+      <h4>Pra que é indicado</h4>
+      <ul class="proc-inclui"><li>Cicatrizes de acne</li><li>Rugas finas e linhas de expressão</li><li>Manchas</li><li>Pele sem firmeza</li><li>Tratamento do couro cabeludo</li></ul>
+      <h4>Como é feito</h4>
+      <p>Feito com caneta de microagulhamento. A caneta, o cartucho de agulhas e os ativos têm registro na ANVISA. Pode ser feito no rosto, no pescoço, no colo, nas mãos e no couro cabeludo.</p>
+      <h4>O que está incluso</h4>
+      <ul class="proc-inclui"><li>Consulta prévia com a Bárbara</li><li>Acompanhamento</li></ul>
+    </article>
+    <article id="info-ultrassom" data-nome="Ultrassom microfocado" data-quem="barbara">
+      <span class="info-cat">Rosto</span>
+      <h3>Ultrassom microfocado</h3>
+      <p class="info-resumo">Tecnologia não invasiva que leva o ultrassom às camadas profundas da pele. Estimula a produção de colágeno e ajuda a tratar a flacidez, no rosto e no corpo.</p>
+      <h4>Pra que é indicado</h4>
+      <ul class="proc-inclui"><li>Flacidez do rosto e do pescoço</li><li>Perda de contorno</li><li>Gordura localizada</li><li>Sinais de envelhecimento</li></ul>
+      <h4>Como é feito</h4>
+      <p>Sem cortes e com pouco desconforto. No rosto costuma ser de 1 a 3 sessões. No corpo, em média 3 sessões, com 4 semanas de intervalo, conforme a avaliação.</p>
+      <h4>O que está incluso</h4>
+      <ul class="proc-inclui"><li>Consulta prévia com a Bárbara</li><li>Acompanhamento</li></ul>
+    </article>
+    <article id="info-rffacial" data-nome="Radiofrequência facial" data-quem="barbara">
+      <span class="info-cat">Rosto</span>
+      <h3>Radiofrequência facial</h3>
+      <p class="info-resumo">Aquece as camadas profundas da pele de forma controlada, mantendo a superfície protegida. Contrai as fibras de colágeno e estimula a produção de colágeno novo.</p>
+      <h4>Pra que é indicado</h4>
+      <ul class="proc-inclui"><li>Flacidez do rosto</li><li>Linhas finas</li><li>Contorno do rosto</li></ul>
+      <h4>Como é feito</h4>
+      <p>Não invasiva. Logo depois da sessão a pele já fica com aspecto mais firme, e o colágeno novo vem com o tempo, ao longo das sessões.</p>
+      <h4>O que está incluso</h4>
+      <ul class="proc-inclui"><li>Consulta prévia com a Bárbara</li><li>Acompanhamento</li></ul>
+    </article>
+    <article id="info-lavieen" data-nome="Lavieen" data-quem="barbara">
+      <span class="info-cat">Rosto</span>
+      <h3>Lavieen</h3>
+      <p class="info-resumo">Laser fracionado de Thulium que age nas camadas superficiais da pele. Melhora manchas, textura e brilho e estimula colágeno e elastina.</p>
+      <h4>Pra que é indicado</h4>
+      <ul class="proc-inclui"><li>Manchas e tom irregular</li><li>Marcas de acne</li><li>Textura e poros</li><li>Pele sem brilho</li><li>Rejuvenescimento</li></ul>
+      <h4>Como é feito</h4>
+      <p>O laser emite feixes de luz que renovam as células da pele. Pode ser feito com anestésico em creme, e o número de sessões depende da resposta da sua pele.</p>
+      <h4>O que está incluso</h4>
+      <ul class="proc-inclui"><li>Consulta prévia com a Bárbara</li><li>Acompanhamento</li></ul>
+    </article>
+    <article id="info-led" data-nome="Ledterapia facial e capilar" data-quem="barbara">
+      <span class="info-cat">Rosto</span>
+      <h3>Ledterapia facial e capilar</h3>
+      <p class="info-resumo">Tratamento com luz de LED, sem dor e sem calor, que estimula as células da pele e do couro cabeludo. Cada cor de luz tem uma função.</p>
+      <h4>Pra que é indicado</h4>
+      <ul class="proc-inclui"><li>Acne e oleosidade, com a luz azul</li><li>Regeneração e colágeno, com a luz vermelha</li><li>Couro cabeludo: caspa, oleosidade e fortalecimento</li><li>Complemento de outros tratamentos</li></ul>
+      <h4>Como é feito</h4>
+      <p>Você fica confortável enquanto a luz é aplicada no rosto ou no couro cabeludo. A luz não emite raios UV.</p>
+      <h4>O que está incluso</h4>
+      <ul class="proc-inclui"><li>Consulta prévia com a Bárbara</li><li>Acompanhamento</li></ul>
+    </article>
+    <article id="info-drenagem" data-nome="Drenagem linfática" data-quem="massagem">
+      <span class="info-cat">Corpo e massagens</span>
+      <h3>Drenagem linfática</h3>
+      <p class="info-resumo">Massagem com movimentos suaves e ritmados que estimulam a circulação linfática e ajudam o corpo a eliminar o excesso de líquido.</p>
+      <h4>Pra que é indicado</h4>
+      <ul class="proc-inclui"><li>Inchaço e retenção de líquido</li><li>Sensação de pernas pesadas</li><li>Complemento de tratamentos corporais</li></ul>
+      <h4>Como é feito</h4>
+      <p>Feita com as mãos, com pressão leve, seguindo o caminho da circulação.</p>
+    </article>
+    <article id="info-modeladora" data-nome="Massagem modeladora" data-quem="massagem">
+      <span class="info-cat">Corpo e massagens</span>
+      <h3>Massagem modeladora</h3>
+      <p class="info-resumo">Massagem com movimentos firmes e rápidos que ativam a circulação e trabalham as áreas com gordura localizada e celulite.</p>
+      <h4>Pra que é indicado</h4>
+      <ul class="proc-inclui"><li>Gordura localizada</li><li>Celulite</li><li>Contorno do corpo</li><li>Complemento da radiofrequência e da hidrolipoclasia</li></ul>
+      <h4>Como é feito</h4>
+      <p>Movimentos vigorosos, de pressão média a forte, com cremes ou óleos próprios.</p>
+    </article>
+    <article id="info-relaxante" data-nome="Massagem relaxante" data-quem="massagem">
+      <span class="info-cat">Corpo e massagens</span>
+      <h3>Massagem relaxante</h3>
+      <p class="info-resumo">Massagem com movimentos lentos e pressão leve a média, pra aliviar a tensão dos músculos e o estresse.</p>
+      <h4>Pra que é indicado</h4>
+      <ul class="proc-inclui"><li>Tensão e dores musculares do dia a dia</li><li>Estresse e cansaço</li><li>Um momento de pausa só seu</li></ul>
+      <h4>Como é feito</h4>
+      <p>Feita numa sala tranquila, com óleo e no ritmo que for mais confortável pra você.</p>
+    </article>
+    <article id="info-hidrolipo" data-nome="Hidrolipoclasia não aspirativa" data-quem="barbara">
+      <span class="info-cat">Corpo e massagens</span>
+      <h3>Hidrolipoclasia não aspirativa</h3>
+      <p class="info-resumo">Procedimento minimamente invasivo pra gordura localizada. Soro fisiológico é aplicado na gordura e, junto com ultrassom e massagem, ajuda a quebrar as células de gordura, que o corpo elimina, sem aspiração.</p>
+      <h4>Pra que é indicado</h4>
+      <ul class="proc-inclui"><li>Gordura localizada com prega acima de 3 cm</li><li>Abdômen, flancos, coxas e quadris</li><li>Celulite</li><li>Contorno do corpo</li></ul>
+      <h4>Como é feito</h4>
+      <p>Em geral de 4 a 8 sessões, com 7 a 15 dias de intervalo, conforme a avaliação.</p>
+      <h4>O que está incluso</h4>
+      <ul class="proc-inclui"><li>Consulta prévia com a Bárbara</li><li>Ultrassom na mesma sessão</li><li>Acompanhamento</li></ul>
+    </article>
+    <article id="info-rfcorporal" data-nome="Radiofrequência corporal" data-quem="barbara">
+      <span class="info-cat">Corpo e massagens</span>
+      <h3>Radiofrequência corporal</h3>
+      <p class="info-resumo">Calor profundo e controlado nas camadas de baixo da pele. Estimula colágeno, ativa a circulação e ajuda a quebrar gordura, melhorando a flacidez e a celulite.</p>
+      <h4>Pra que é indicado</h4>
+      <ul class="proc-inclui"><li>Flacidez do corpo</li><li>Celulite</li><li>Gordura localizada</li></ul>
+      <h4>Como é feito</h4>
+      <p>Não invasiva. A pele fica mais firme logo depois da sessão, e o resultado vai aparecendo ao longo do tratamento.</p>
+      <h4>O que está incluso</h4>
+      <ul class="proc-inclui"><li>Consulta prévia com a Bárbara</li><li>Acompanhamento</li></ul>
+    </article>
+    <article id="info-design" data-nome="Design de sobrancelhas" data-quem="sabrina">
+      <span class="info-cat">Sobrancelhas e lábios</span>
+      <h3>Design de sobrancelhas</h3>
+      <p class="info-resumo">Desenho das sobrancelhas pensado pro formato do seu rosto, com a retirada dos pelos na medida certa.</p>
+      <h4>Pra que é indicado</h4>
+      <ul class="proc-inclui"><li>Sobrancelhas alinhadas e bem desenhadas</li><li>Manutenção do formato</li></ul>
+      <h4>Como é feito</h4>
+      <p>A Sabrina mede e desenha o formato com você antes de retirar os pelos.</p>
+    </article>
+    <article id="info-henna" data-nome="Design com henna" data-quem="sabrina">
+      <span class="info-cat">Sobrancelhas e lábios</span>
+      <h3>Design com henna</h3>
+      <p class="info-resumo">Design de sobrancelhas com henna, que tinge os pelos e a pele por baixo e deixa as sobrancelhas mais preenchidas e marcadas.</p>
+      <h4>Pra que é indicado</h4>
+      <ul class="proc-inclui"><li>Falhas leves</li><li>Pelos claros ou finos</li><li>Efeito de sobrancelha mais cheia, sem procedimento definitivo</li></ul>
+      <h4>Como é feito</h4>
+      <p>Depois do design, a henna é aplicada na cor escolhida e fica alguns minutos agindo.</p>
+    </article>
+    <article id="info-brow" data-nome="Brow lamination" data-quem="sabrina">
+      <span class="info-cat">Sobrancelhas e lábios</span>
+      <h3>Brow lamination</h3>
+      <p class="info-resumo">Técnica que alinha e fixa os pelos das sobrancelhas pra cima, com efeito mais volumoso, penteado e natural.</p>
+      <h4>Pra que é indicado</h4>
+      <ul class="proc-inclui"><li>Pelos rebeldes ou que crescem pra baixo</li><li>Sobrancelhas com aspecto ralo</li><li>Efeito de sobrancelha penteada</li></ul>
+      <h4>Como é feito</h4>
+      <p>Os pelos recebem produtos que deixam os fios moldáveis, são penteados no formato desejado e depois nutridos.</p>
+    </article>
+    <article id="info-micro-sobrancelha" data-nome="Micropigmentação de sobrancelhas" data-quem="sabrina">
+      <span class="info-cat">Sobrancelhas e lábios</span>
+      <h3>Micropigmentação de sobrancelhas</h3>
+      <p class="info-resumo">Pigmento aplicado na camada superficial da pele pra desenhar, simular pelos, preencher falhas e corrigir o formato das sobrancelhas.</p>
+      <h4>Pra que é indicado</h4>
+      <ul class="proc-inclui"><li>Falhas e sobrancelhas ralas</li><li>Correção de formato</li><li>Quem quer acordar com as sobrancelhas prontas</li></ul>
+      <h4>Como é feito</h4>
+      <p>O formato é desenhado com você antes de começar. O pigmento é aplicado com agulhas descartáveis e estéreis.</p>
+    </article>
+    <article id="info-micro-labial" data-nome="Micropigmentação labial" data-quem="sabrina">
+      <span class="info-cat">Sobrancelhas e lábios</span>
+      <h3>Micropigmentação labial</h3>
+      <p class="info-resumo">Pigmento aplicado nos lábios pra devolver cor, uniformizar o tom e definir o contorno.</p>
+      <h4>Pra que é indicado</h4>
+      <ul class="proc-inclui"><li>Lábios pálidos ou com tom irregular</li><li>Contorno pouco definido</li><li>Lábios com cor sem precisar de batom</li></ul>
+      <h4>Como é feito</h4>
+      <p>A cor e o contorno são escolhidos com você antes de começar. O pigmento é aplicado com agulhas descartáveis e estéreis.</p>
+    </article>
+    <article id="info-manicure" data-nome="Manicure" data-quem="esmalteria">
+      <span class="info-cat">Esmalteria</span>
+      <h3>Manicure</h3>
+      <p class="info-resumo">Cuidado completo das unhas das mãos: cutilagem, lixamento, hidratação e esmaltação.</p>
+    </article>
+    <article id="info-pedicure" data-nome="Pedicure" data-quem="esmalteria">
+      <span class="info-cat">Esmalteria</span>
+      <h3>Pedicure</h3>
+      <p class="info-resumo">Cuidado completo das unhas dos pés: cutilagem, lixamento, hidratação e esmaltação.</p>
+    </article>
+    <article id="info-spa-maos" data-nome="Spa das mãos" data-quem="esmalteria">
+      <span class="info-cat">Esmalteria</span>
+      <h3>Spa das mãos</h3>
+      <p class="info-resumo">Esfoliação, hidratação profunda e massagem nas mãos, pra pele macia e bem cuidada. Pode ser feito junto com a manicure.</p>
+    </article>
+    <article id="info-spa-pes" data-nome="Spa dos pés" data-quem="esmalteria">
+      <span class="info-cat">Esmalteria</span>
+      <h3>Spa dos pés</h3>
+      <p class="info-resumo">Esfoliação, hidratação profunda e massagem nos pés, pra aliviar o cansaço e deixar a pele macia. Pode ser feito junto com a pedicure.</p>
+    </article>
+    <article id="info-plastica-pes" data-nome="Plástica dos pés" data-quem="esmalteria">
+      <span class="info-cat">Esmalteria</span>
+      <h3>Plástica dos pés</h3>
+      <p class="info-resumo">Tratamento que remove as calosidades e a pele grossa e ressecada dos pés, principalmente dos calcanhares, e finaliza com hidratação.</p>
+    </article>
+  </div>
+
 </main>
 
 <footer class="rodape" id="onde">
@@ -365,10 +712,19 @@
   <div class="wrap rodape-fim">© 2026 Espaço Serena. <a href="https://zynko.tech">Site feito pela Zynko</a></div>
 </footer>
 
+<dialog class="painel" data-painel aria-labelledby="painel-titulo">
+  <div class="painel-in">
+    <button type="button" class="painel-fecha" data-fecha aria-label="Fechar">&times;</button>
+    <div class="painel-corpo" data-painel-corpo></div>
+    <p class="painel-nota" data-painel-nota></p>
+    <a class="pilula pilula-escura painel-whats" data-painel-whats href="https://wa.me/5519990183999">Quero saber mais pelo WhatsApp</a>
+  </div>
+</dialog>
+
 <a class="whats" data-whats href="https://wa.me/5519990183999?text=Oi!%20Vim%20pelo%20site%20e%20quero%20agendar%20um%20hor%C3%A1rio" aria-label="Agendar pelo WhatsApp">
   <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5A12.4 12.4 0 0 0 5.3 22.2L3.6 28.4l6.4-1.7A12.4 12.4 0 1 0 16 3.5Zm0 22.7c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-3.8 1 1-3.7-.2-.4A10.3 10.3 0 1 1 16 26.2Zm5.7-7.7c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.4 8.4 0 0 1-4.2-3.7c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.2.9 3 1 4.1.8.7-.1 1.8-.7 2.1-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.4Z"/></svg>
 </a>
 
-<script src="assets/js/serena.js?v=11" defer></script>
+<script src="assets/js/serena.js?v=12" defer></script>
 </body>
 </html>

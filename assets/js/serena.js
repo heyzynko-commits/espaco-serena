@@ -46,6 +46,48 @@
     if (s) { el.textContent = s.texto; el.classList.toggle('aberto', s.aberto); }
   }
 
+  // Painel de procedimento: o texto fica escondido em .infos e é copiado pra janela ao clicar
+  var painel = document.querySelector('[data-painel]');
+  if (painel && painel.showModal) {
+    var corpo = painel.querySelector('[data-painel-corpo]');
+    var nota = painel.querySelector('[data-painel-nota]');
+    var whatsPainel = painel.querySelector('[data-painel-whats]');
+    var notas = {
+      barbara: 'Antes de qualquer aplicação, a Bárbara faz a consulta prévia, avalia se esse é o tratamento certo pra você e passa todos os cuidados de antes e depois.',
+      sabrina: 'Feito pela Sabrina, com hora marcada.'
+    };
+    var origem = null;
+
+    var abre = function (id, botao) {
+      var info = document.getElementById('info-' + id);
+      if (!info) return false;
+      corpo.innerHTML = info.innerHTML;
+      var titulo = corpo.querySelector('h3');
+      if (titulo) titulo.id = 'painel-titulo';
+      nota.textContent = notas[info.getAttribute('data-quem')] || '';
+      whatsPainel.href = 'https://wa.me/5519990183999?text=' + encodeURIComponent('Oi! Vim pelo site e quero saber sobre ' + info.getAttribute('data-nome'));
+      origem = botao || null;
+      if (!painel.open) painel.showModal();
+      painel.scrollTop = 0;
+      if (history.replaceState) history.replaceState(null, '', '#' + id);
+      return true;
+    };
+
+    document.addEventListener('click', function (e) {
+      var botao = e.target.closest ? e.target.closest('[data-info]') : null;
+      if (botao) abre(botao.getAttribute('data-info'), botao);
+    });
+    painel.querySelector('[data-fecha]').addEventListener('click', function () { painel.close(); });
+    painel.addEventListener('click', function (e) { if (e.target === painel) painel.close(); });
+    painel.addEventListener('close', function () {
+      if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+      if (origem) origem.focus();
+    });
+
+    // Link direto pra um procedimento, como .../#botox
+    if (location.hash.length > 1) abre(decodeURIComponent(location.hash.slice(1)));
+  }
+
   // O WhatsApp flutuante aparece quando os botões da abertura saem da tela
   var whats = document.querySelector('[data-whats]');
   var abertura = document.querySelector('[data-abertura]');
