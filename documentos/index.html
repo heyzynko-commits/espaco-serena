@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Documentos do Espaço Serena</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alice&family=Allura&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="documentos.css?v=4">
+</head>
+<body>
+<header class="topo">
+  <img src="logo.png" alt="Espaço Serena" class="topo-logo">
+  <div>
+    <h1>Documentos</h1>
+    <p>Preencha, confira o nome da cliente e gere o PDF. Nada fica salvo nesta página.</p>
+  </div>
+</header>
+
+<main class="app">
+  <section class="painel">
+    <div class="abas" role="tablist">
+      <button type="button" role="tab" class="aba ativa" data-aba="plano" aria-selected="true">Plano de cuidados</button>
+      <button type="button" role="tab" class="aba" data-aba="termo" aria-selected="false">Termo de responsabilidade</button>
+    </div>
+
+    <fieldset class="bloco">
+      <legend>Cliente</legend>
+      <label>Nome completo<input id="nome" autocomplete="off" placeholder="Nome e sobrenome da cliente"></label>
+      <div class="linha">
+        <label>CPF<input id="cpf" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00"></label>
+        <label>Data<input id="data" type="date"></label>
+      </div>
+    </fieldset>
+
+    <div class="form-plano" data-form="plano">
+      <fieldset class="bloco">
+        <legend>Plano de cuidados</legend>
+        <label>O que ela quer cuidar<textarea id="objetivo" rows="3" placeholder="Ex.: linhas de expressão na testa e olheiras"></textarea></label>
+        <label>Avaliação<textarea id="avaliacao" rows="4" placeholder="O que você observou na avaliação"></textarea></label>
+      </fieldset>
+
+      <fieldset class="bloco">
+        <legend>Tratamentos indicados</legend>
+        <div id="tratamentos"></div>
+        <button type="button" class="botao-leve" id="mais-tratamento">+ Adicionar tratamento</button>
+      </fieldset>
+
+      <fieldset class="bloco">
+        <legend>Depois</legend>
+        <label>Cuidados em casa<textarea id="cuidados" rows="4" placeholder="Ex.: protetor solar FPS 50 todos os dias, sem ácidos por 7 dias"></textarea></label>
+        <label>Próximo retorno<input id="retorno" autocomplete="off" placeholder="Ex.: refinamento entre 15 e 21 dias"></label>
+      </fieldset>
+    </div>
+
+    <div class="form-termo" data-form="termo" hidden>
+      <fieldset class="bloco">
+        <legend>Assinaturas</legend>
+        <p class="dica">A cliente assina com o dedo, aqui embaixo. Se preferir no papel, gere o PDF sem assinatura, imprima e depois anexe a foto do papel assinado.</p>
+        <div class="assina">
+          <div class="assina-topo"><span>Assinatura da cliente</span><button type="button" class="botao-leve" data-limpa="cliente">Limpar</button></div>
+          <canvas data-assina="cliente"></canvas>
+        </div>
+        <div class="assina">
+          <div class="assina-topo"><span>Assinatura da Bárbara</span><button type="button" class="botao-leve" data-limpa="barbara">Limpar</button></div>
+          <canvas data-assina="barbara"></canvas>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="acoes">
+      <button type="button" class="botao" id="gerar">Gerar PDF</button>
+      <button type="button" class="botao-leve" id="limpar">Limpar pra próxima cliente</button>
+    </div>
+    <p class="dica">No computador, escolha <strong>Salvar como PDF</strong> na janela que abrir. O arquivo já sai com o nome da cliente e a data.</p>
+  </section>
+
+  <section class="previa" aria-label="Como o PDF vai ficar">
+    <article class="doc" data-doc="plano">
+      <img src="logo.png" alt="Espaço Serena" class="doc-logo">
+      <h2 class="doc-titulo">Plano de cuidados</h2>
+      <div class="doc-meta">
+        <div><span>Cliente</span><strong data-v="nome">Nome da cliente</strong></div>
+        <div><span>Data</span><strong data-v="data-curta"></strong></div>
+      </div>
+      <div class="doc-sec" data-sec="objetivo"><h3>O que você quer cuidar</h3><p data-v="objetivo"></p></div>
+      <div class="doc-sec" data-sec="avaliacao"><h3>Avaliação</h3><p data-v="avaliacao"></p></div>
+      <div class="doc-sec" data-sec="tratamentos"><h3>Seu plano</h3><ol class="doc-trat" id="doc-trat"></ol></div>
+      <div class="doc-sec" data-sec="cuidados"><h3>Cuidados em casa</h3><p data-v="cuidados"></p></div>
+      <div class="doc-sec" data-sec="retorno"><h3>Próximo retorno</h3><p data-v="retorno"></p></div>
+      <p class="doc-fecho">Qualquer dúvida, é só chamar a gente no WhatsApp. Estamos aqui pra cuidar de você.</p>
+      <div class="doc-assinado">
+        <span>Enfermeira Bárbara Sanches Valente Gozzi</span>
+        <span>Pós-graduada em enfermagem estética · COREN/SP 217335</span>
+      </div>
+      <footer class="doc-rodape">Espaço Serena · Av. Estados Unidos, 241, Jardim Nova Europa, Campinas · (19) 99018-3999 · @espacoserena_estetica</footer>
+    </article>
+
+    <article class="doc" data-doc="termo" hidden>
+      <img src="logo.png" alt="Espaço Serena" class="doc-logo">
+      <h2 class="doc-titulo">Termo de responsabilidade e veracidade</h2>
+      <div class="doc-texto">
+        <p>Eu, <strong data-v="nome">Nome da cliente</strong>, portador(a) do CPF <strong data-v="cpf">000.000.000-00</strong>, declaro para os devidos fins que preenchi corretamente e de forma verídica todas as informações solicitadas na ficha de anamnese, não omitindo nenhum dado relevante sobre meu estado de saúde, condições clínicas e histórico médico.</p>
+        <p>Declaro, ainda, que fui esclarecido(a) sobre a importância de fornecer informações precisas para o adequado acompanhamento e tratamento da minha saúde.</p>
+        <p>Assumo total responsabilidade pela veracidade das informações prestadas, sendo ciente de que qualquer omissão ou erro pode prejudicar o diagnóstico, o tratamento e o meu estado de saúde.</p>
+      </div>
+      <p class="doc-local">Campinas, <span data-v="data-longa"></span>.</p>
+      <div class="doc-assinaturas">
+        <div class="doc-linha-assina"><img data-img="cliente" alt="" hidden><span class="traco"></span><span>Cliente</span><span class="doc-sub" data-v="nome-cpf"></span></div>
+        <div class="doc-linha-assina"><img data-img="barbara" alt="" hidden><span class="traco"></span><span>Enfermeira Bárbara Sanches Valente Gozzi</span><span class="doc-sub">COREN/SP 217335</span></div>
+      </div>
+      <footer class="doc-rodape">Espaço Serena · Av. Estados Unidos, 241, Jardim Nova Europa, Campinas · (19) 99018-3999 · @espacoserena_estetica</footer>
+    </article>
+  </section>
+</main>
+
+<datalist id="lista-tratamentos">
+  <option value="Toxina botulínica (botox)"><option value="Preenchimento labial"><option value="Bioestimulador de colágeno">
+  <option value="Ultrassom microfocado (Ultraformer)"><option value="Limpeza de pele profunda"><option value="Hidratação facial profunda">
+  <option value="Peeling químico"><option value="Microagulhamento"><option value="Microagulhamento com drug delivery">
+  <option value="Ledterapia facial"><option value="Ledterapia capilar"><option value="Radiofrequência facial"><option value="Lavieen">
+  <option value="Skinbooster"><option value="Fios de PDO"><option value="Preenchimento com ácido hialurônico"><option value="Hydra Gloss Lips">
+  <option value="Hialuronidase"><option value="PRP"><option value="Intradermoterapia"><option value="PEIM (microvasos)">
+  <option value="Harmonização facial"><option value="Hidrolipoclasia não aspirativa"><option value="Radiofrequência corporal">
+</datalist>
+
+<template id="modelo-tratamento">
+  <div class="trat">
+    <div class="trat-topo"><span class="trat-num"></span><button type="button" class="botao-leve" data-remove>Remover</button></div>
+    <label>Tratamento<input data-c="nome" list="lista-tratamentos" autocomplete="off" placeholder="Escolha ou escreva"></label>
+    <label>Quando e quantas sessões<input data-c="quando" autocomplete="off" placeholder="Ex.: 3 sessões, uma a cada 30 dias"></label>
+    <label>Observações<input data-c="obs" autocomplete="off" placeholder="Ex.: testa e glabela"></label>
+  </div>
+</template>
+
+<script src="documentos.js?v=1"></script>
+</body>
+</html>
