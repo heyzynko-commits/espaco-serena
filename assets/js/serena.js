@@ -53,8 +53,9 @@
     var nota = painel.querySelector('[data-painel-nota]');
     var whatsPainel = painel.querySelector('[data-painel-whats]');
     var notas = {
-      barbara: 'Antes de qualquer aplicação, a Bárbara faz a consulta prévia, avalia se esse é o tratamento certo pra você e passa todos os cuidados de antes e depois.',
-      sabrina: 'Feito pela Sabrina, com hora marcada.'
+      barbara: 'Antes de qualquer aplicação, a Bárbara faz a consulta prévia, avalia junto com você se esse é o tratamento certo, monta o seu plano de cuidados e passa todos os cuidados de antes e depois.',
+      sabrina: 'Feito pela micropigmentadora Sabrina Correia, com hora marcada.',
+      esmalteria: 'Feito pela Viviane Baumgartner, com hora marcada.'
     };
     var origem = null;
 
