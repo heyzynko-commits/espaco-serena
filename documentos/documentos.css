@@ -160,6 +160,51 @@ textarea { resize: vertical; }
 
 .vazio { display: none; }
 
+/* ---------- fichas de aplicação (injetáveis e ultrassom) ---------- */
+
+.abas { border-radius: 18px; }
+select {
+  display: block; width: 100%; margin-top: 4px; font: inherit; font-size: 16px; color: var(--grafite);
+  background: #fff; border: 1px solid var(--linha); border-radius: 10px; padding: 10px 12px;
+}
+select:focus { outline: 2px solid var(--dourado); outline-offset: 1px; border-color: var(--dourado); }
+
+.rosto-caixa svg { display: block; width: 100%; height: auto; background: #fff; border: 1px dashed var(--dourado); border-radius: 12px; cursor: crosshair; touch-action: manipulation; user-select: none; }
+.acoes-rosto { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 10px 0 4px; }
+.total-rosto { font-size: 14px; color: var(--dourado-escuro); margin: 8px 0 0; }
+
+.lista-pontos { list-style: none; margin: 8px 0 0; padding: 0; counter-reset: ponto; }
+.lista-pontos li { counter-increment: ponto; display: grid; grid-template-columns: 26px 1fr 84px auto; gap: 6px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--linha); }
+.lista-pontos li::before { content: counter(ponto); font-size: 13px; color: var(--dourado-escuro); text-align: center; }
+.lista-pontos select, .lista-pontos input { margin: 0; padding: 7px 8px; font-size: 15px; }
+.lista-pontos .botao-leve { padding: 6px 10px; font-size: 13px; }
+
+.us-regiao { margin-bottom: 14px; }
+.us-regiao h4 { margin: 0 0 6px; font-weight: 400; font-size: 14px; color: var(--grafite); }
+.us-tab { width: 100%; border-collapse: collapse; font-size: 13px; }
+.us-tab th { font-weight: 400; color: var(--cinza); text-align: left; padding: 2px 4px; font-size: 12px; }
+.us-tab td { padding: 2px 4px; }
+.us-tab td:first-child { width: 52px; color: var(--dourado-escuro); }
+.us-tab input { margin: 0; padding: 6px 8px; font-size: 15px; }
+
+.doc-logo-menor { width: 110px; }
+.doc-duas { display: grid; grid-template-columns: 44% 1fr; gap: 24px; margin-top: 18px; align-items: start; }
+.doc-rosto svg { display: block; width: 100%; height: auto; }
+.doc-sub-titulo { font-weight: 400; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--dourado-escuro); margin: 0 0 6px; }
+.doc-sub-titulo + * { margin-bottom: 16px; }
+.doc-tabela { width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 16px; }
+.doc-tabela th { font-weight: 400; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--cinza); text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--dourado); }
+.doc-tabela td { padding: 5px 6px; border-bottom: 1px solid var(--linha); }
+.doc-tabela td:not(:first-child), .doc-tabela th:not(:first-child) { text-align: right; }
+.doc-tabela tfoot td { border-bottom: 0; color: var(--dourado-escuro); }
+.doc-dados { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; font-size: 14px; }
+.doc-dados dt { color: var(--cinza); }
+.doc-dados dd { margin: 0; }
+.doc-total { margin: 4px 0 0; color: var(--dourado-escuro); font-size: 15px; }
+.doc-us-regiao { margin-bottom: 12px; break-inside: avoid; }
+.doc-us-regiao h4 { margin: 0 0 4px; font-weight: 400; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--dourado-escuro); }
+.doc-us-regiao .doc-tabela { margin-bottom: 0; font-size: 13px; }
+
 /* ---------- celular ---------- */
 
 @media (max-width: 900px) {
@@ -172,6 +217,7 @@ textarea { resize: vertical; }
   .doc-logo { width: 120px; }
   .doc-titulo { font-size: 18px; }
   .doc-linha-assina .traco { width: 240px; }
+  .doc-duas { grid-template-columns: 1fr; }
 }
 
 /* ---------- PDF ---------- */
@@ -199,5 +245,11 @@ textarea { resize: vertical; }
   .doc-texto p { font-size: 14.5px; line-height: 1.7; }
   .doc-assinaturas { gap: 24px; padding-top: 20px; }
   .doc-rodape { margin-top: 16px; padding-top: 8px; font-size: 10.5px; }
+  .doc-logo-menor { width: 26mm; }
+  .doc-duas { grid-template-columns: 48% 1fr; gap: 18px; margin-top: 12px; }
+  .doc-tabela { font-size: 12.5px; }
+  .doc-dados { font-size: 12.5px; }
+  .doc-us-regiao .doc-tabela { font-size: 11.5px; }
+  .doc-tabela td { padding: 3px 6px; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }

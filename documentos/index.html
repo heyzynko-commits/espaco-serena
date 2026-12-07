@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alice&family=Allura&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="documentos.css?v=4">
+<link rel="stylesheet" href="documentos.css?v=6">
 </head>
 <body>
 <header class="topo">
@@ -23,7 +23,9 @@
   <section class="painel">
     <div class="abas" role="tablist">
       <button type="button" role="tab" class="aba ativa" data-aba="plano" aria-selected="true">Plano de cuidados</button>
-      <button type="button" role="tab" class="aba" data-aba="termo" aria-selected="false">Termo de responsabilidade</button>
+      <button type="button" role="tab" class="aba" data-aba="termo" aria-selected="false">Termo</button>
+      <button type="button" role="tab" class="aba" data-aba="injetaveis" aria-selected="false">Injetáveis</button>
+      <button type="button" role="tab" class="aba" data-aba="ultrassom" aria-selected="false">Ultrassom</button>
     </div>
 
     <fieldset class="bloco">
@@ -70,6 +72,80 @@
       </fieldset>
     </div>
 
+    <div data-form="injetaveis" hidden>
+      <fieldset class="bloco">
+        <legend>Produto</legend>
+        <label>Profissional<input id="inj-profissional" autocomplete="off" value="Bárbara Sanches"></label>
+        <label>Produto<input id="inj-produto" autocomplete="off" placeholder="Ex.: toxina botulínica, marca"></label>
+        <div class="linha">
+          <label>Validade<input id="inj-validade" type="date"></label>
+          <label>Fabricação<input id="inj-fabricacao" type="date"></label>
+        </div>
+        <label>Lote ou número de série<input id="inj-lote" autocomplete="off"></label>
+        <div class="linha">
+          <label>Diluição<input id="inj-diluicao" autocomplete="off" placeholder="Ex.: 2,5 ml"></label>
+          <label>Unidades por ml<input id="inj-uml" autocomplete="off"></label>
+        </div>
+        <label>Data do retorno<input id="inj-retorno" type="date"></label>
+      </fieldset>
+
+      <fieldset class="bloco">
+        <legend>Marcação no rosto</legend>
+        <p class="dica">Escolha o músculo e as unidades, depois toque no rosto onde aplicou. Cada toque marca um ponto. O lado esquerdo da imagem é o lado direito da cliente.</p>
+        <div class="linha">
+          <label>Músculo<select id="inj-musculo"></select></label>
+          <label>Unidades por ponto<input id="inj-unidades" type="number" inputmode="decimal" min="0" step="0.5" value="2"></label>
+        </div>
+        <div class="rosto-caixa" data-rosto="injetaveis"></div>
+        <div class="acoes-rosto">
+          <button type="button" class="botao-leve" data-desfaz="injetaveis">Desfazer último ponto</button>
+          <span class="total-rosto" id="inj-total">Nenhum ponto marcado</span>
+        </div>
+        <ol class="lista-pontos" id="inj-pontos"></ol>
+      </fieldset>
+
+      <fieldset class="bloco">
+        <legend>Terços da face</legend>
+        <label>Superior<input id="inj-t-sup" autocomplete="off"></label>
+        <label>Médio<input id="inj-t-med" autocomplete="off"></label>
+        <label>Inferior<input id="inj-t-inf" autocomplete="off"></label>
+      </fieldset>
+
+      <fieldset class="bloco">
+        <legend>Anotações</legend>
+        <label>Outras regiões<textarea id="inj-outras" rows="3"></textarea></label>
+        <label>Evolução<textarea id="inj-evolucao" rows="3"></textarea></label>
+      </fieldset>
+    </div>
+
+    <div data-form="ultrassom" hidden>
+      <fieldset class="bloco">
+        <legend>Aparelho</legend>
+        <label>Aparelho<input id="us-aparelho" autocomplete="off" placeholder="Ex.: Ultraformer"></label>
+      </fieldset>
+
+      <fieldset class="bloco">
+        <legend>Disparos por região</legend>
+        <p class="dica">Preencha só as linhas que usou. O total de disparos é somado sozinho.</p>
+        <div id="us-tabelas"></div>
+        <p class="total-rosto" id="us-total">Total de disparos: 0</p>
+      </fieldset>
+
+      <fieldset class="bloco">
+        <legend>Marcação no rosto</legend>
+        <p class="dica">Toque no rosto pra marcar as áreas tratadas. O lado esquerdo da imagem é o lado direito da cliente.</p>
+        <div class="rosto-caixa" data-rosto="ultrassom"></div>
+        <div class="acoes-rosto">
+          <button type="button" class="botao-leve" data-desfaz="ultrassom">Desfazer último ponto</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="bloco">
+        <legend>Anotações</legend>
+        <label>Observações<textarea id="us-obs" rows="3"></textarea></label>
+      </fieldset>
+    </div>
+
     <div class="acoes">
       <button type="button" class="botao" id="gerar">Gerar PDF</button>
       <button type="button" class="botao-leve" id="limpar">Limpar pra próxima cliente</button>
@@ -113,6 +189,56 @@
       </div>
       <footer class="doc-rodape">Espaço Serena · Av. Estados Unidos, 241, Jardim Nova Europa, Campinas · (19) 99018-3999 · @espacoserena_estetica</footer>
     </article>
+
+    <article class="doc" data-doc="injetaveis" hidden>
+      <img src="logo.png" alt="Espaço Serena" class="doc-logo doc-logo-menor">
+      <h2 class="doc-titulo">Aplicação de injetáveis</h2>
+      <div class="doc-meta">
+        <div><span>Cliente</span><strong data-v="nome">Nome da cliente</strong></div>
+        <div><span>Aplicação</span><strong data-v="data-curta"></strong></div>
+        <div><span>Retorno</span><strong data-v="inj-retorno">—</strong></div>
+      </div>
+      <div class="doc-duas">
+        <div class="doc-rosto" data-rosto-doc="injetaveis"></div>
+        <div>
+          <h3 class="doc-sub-titulo">Músculos e unidades</h3>
+          <table class="doc-tabela"><thead><tr><th>Músculo</th><th>Pontos</th><th>Unidades</th></tr></thead><tbody id="doc-inj-musculos"></tbody></table>
+          <h3 class="doc-sub-titulo">Produto</h3>
+          <dl class="doc-dados" id="doc-inj-produto"></dl>
+        </div>
+      </div>
+      <div class="doc-sec" data-sec="inj-tercos"><h3>Terços da face</h3><dl class="doc-dados" id="doc-inj-tercos"></dl></div>
+      <div class="doc-sec" data-sec="inj-outras"><h3>Outras regiões</h3><p data-v="inj-outras"></p></div>
+      <div class="doc-sec" data-sec="inj-evolucao"><h3>Evolução</h3><p data-v="inj-evolucao"></p></div>
+      <div class="doc-assinado">
+        <span>Enfermeira Bárbara Sanches Valente Gozzi</span>
+        <span>Pós-graduada em enfermagem estética · COREN/SP 217335</span>
+      </div>
+      <footer class="doc-rodape">Espaço Serena · Av. Estados Unidos, 241, Jardim Nova Europa, Campinas · (19) 99018-3999 · @espacoserena_estetica</footer>
+    </article>
+
+    <article class="doc" data-doc="ultrassom" hidden>
+      <img src="logo.png" alt="Espaço Serena" class="doc-logo doc-logo-menor">
+      <h2 class="doc-titulo">Ultrassom microfocado</h2>
+      <div class="doc-meta">
+        <div><span>Cliente</span><strong data-v="nome">Nome da cliente</strong></div>
+        <div><span>Aparelho</span><strong data-v="us-aparelho">—</strong></div>
+        <div><span>Data</span><strong data-v="data-curta"></strong></div>
+      </div>
+      <div class="doc-duas">
+        <div>
+          <div id="doc-us-tabelas"></div>
+          <p class="doc-total" id="doc-us-total"></p>
+        </div>
+        <div class="doc-rosto" data-rosto-doc="ultrassom"></div>
+      </div>
+      <div class="doc-sec" data-sec="us-obs"><h3>Observações</h3><p data-v="us-obs"></p></div>
+      <div class="doc-assinado">
+        <span>Enfermeira Bárbara Sanches Valente Gozzi</span>
+        <span>Pós-graduada em enfermagem estética · COREN/SP 217335</span>
+      </div>
+      <footer class="doc-rodape">Espaço Serena · Av. Estados Unidos, 241, Jardim Nova Europa, Campinas · (19) 99018-3999 · @espacoserena_estetica</footer>
+    </article>
   </section>
 </main>
 
@@ -135,6 +261,6 @@
   </div>
 </template>
 
-<script src="documentos.js?v=1"></script>
+<script src="documentos.js?v=4"></script>
 </body>
 </html>

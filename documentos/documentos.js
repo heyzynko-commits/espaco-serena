@@ -99,6 +99,8 @@
       if (assinaturas[quem]) { img.src = assinaturas[quem]; img.hidden = false; }
       else { img.removeAttribute('src'); img.hidden = true; }
     });
+
+    atualizarFichas();
   }
 
   // ---------- abas ----------
@@ -186,9 +188,168 @@
     atualizar();
   }
 
+  // ---------- fichas de aplicação: rosto para marcar os pontos ----------
+  // O lado esquerdo da imagem é o lado direito da cliente.
+  var MUSCULOS = ['Frontal', 'Prócero', 'Corrugador D', 'Corrugador E', 'Orbicular do olho D', 'Orbicular do olho E',
+    'Nasal', 'Depressor do septo nasal', 'Orbicular da boca', 'Depressor do ângulo da boca', 'Mentoniano', 'Platisma', 'Outra região'];
+  var REGIOES_US = [
+    ['palp-sup', 'Pálpebra superior', ['2,0', '1,5']],
+    ['palp-inf', 'Pálpebra inferior', ['2,0', '1,5']],
+    ['terco-medio', 'Terço médio', ['6,0', '4,5', '3,0', '2,0', '1,5']],
+    ['submento', 'Região submentoniana', ['6,0', '4,5', '3,0', '2,0', '1,5']],
+    ['pescoco', 'Pescoço', ['4,5', '3,0', '2,0', '1,5']]
+  ];
+  var CAMPOS_US = [['energia', 'Energia'], ['pitch', 'Pitch/vetor'], ['disparos', 'Disparos']];
+  var pontos = { injetaveis: [], ultrassom: [] };
+
+  // Imagem: "Facial muscle anatomy illustration", Pixabay 8060866 (https://pixabay.com/illustrations/head-medical-preparation-anatomy-8060866/),
+  // Pixabay Content License (uso comercial e alteração livres, sem crédito obrigatório). Recortada, com mais contraste.
+  var ROSTO =
+    '<image href="rosto-musculos.webp" x="46" y="18" width="307" height="440" preserveAspectRatio="xMidYMid meet"/>' +
+    '<g stroke="#8A6416" stroke-width="1.2" stroke-dasharray="6 5"><line x1="40" y1="184" x2="356" y2="184"/><line x1="40" y1="330" x2="356" y2="330"/></g>' +
+    '<g font-family="Alice, Georgia, serif" font-size="13" fill="#8A6416"><text x="362" y="104">Terço</text><text x="362" y="120">superior</text><text x="362" y="252">Terço</text><text x="362" y="268">médio</text><text x="362" y="384">Terço</text><text x="362" y="400">inferior</text></g>' +
+    '<g font-family="Alice, Georgia, serif" font-size="13" fill="#6f6a66" text-anchor="middle"><text x="120" y="488">Direito</text><text x="280" y="488">Esquerdo</text></g>';
+
+  function svgDoRosto() {
+    return '<svg viewBox="0 0 460 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rosto para marcar os pontos">' + ROSTO + '<g class="pontos"></g></svg>';
+  }
+  function numero(v) { var n = parseFloat(String(v || '').replace(',', '.')); return isNaN(n) ? 0 : n; }
+  function formatar(n) { return String(Math.round(n * 100) / 100).replace('.', ','); }
+  function escapar(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function desenharPontos(qual) {
+    var html = pontos[qual].map(function (p) {
+      if (qual === 'ultrassom') return '<circle cx="' + p.x + '" cy="' + p.y + '" r="7" fill="#ffffff" fill-opacity="0.75" stroke="#373435" stroke-width="2"/>';
+      var u = String(p.unidades || '').trim();
+      return '<circle cx="' + p.x + '" cy="' + p.y + '" r="6.5" fill="#373435" stroke="#fff" stroke-width="1.8"/>' +
+        (u ? '<text x="' + (p.x + 10) + '" y="' + (p.y + 5) + '" font-family="Alice, Georgia, serif" font-size="17" font-weight="700" fill="#373435" stroke="#fff" stroke-width="3.5" paint-order="stroke">' + escapar(u) + '</text>' : '');
+    }).join('');
+    $$('[data-rosto="' + qual + '"] .pontos, [data-rosto-doc="' + qual + '"] .pontos').forEach(function (g) { g.innerHTML = html; });
+  }
+
+  function listarPontosInj() {
+    var ol = $('#inj-pontos');
+    ol.innerHTML = pontos.injetaveis.map(function (p, i) {
+      var opcoes = MUSCULOS.map(function (m) { return '<option' + (m === p.musculo ? ' selected' : '') + '>' + m + '</option>'; }).join('');
+      return '<li data-i="' + i + '"><select data-campo="musculo" aria-label="Músculo do ponto ' + (i + 1) + '">' + opcoes + '</select>' +
+        '<input data-campo="unidades" type="number" inputmode="decimal" min="0" step="0.5" value="' + escapar(p.unidades) + '" aria-label="Unidades do ponto ' + (i + 1) + '">' +
+        '<button type="button" class="botao-leve" data-tira="' + i + '">Remover</button></li>';
+    }).join('');
+  }
+
+  function montarFichas() {
+    $('#inj-musculo').innerHTML = '<option value="">Escolha o músculo</option>' + MUSCULOS.map(function (m) { return '<option>' + m + '</option>'; }).join('');
+    $('#us-tabelas').innerHTML = REGIOES_US.map(function (r) {
+      return '<div class="us-regiao"><h4>' + r[1] + '</h4><table class="us-tab"><thead><tr><th>Cartucho</th>' +
+        CAMPOS_US.map(function (c) { return '<th>' + c[1] + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        r[2].map(function (cart) {
+          return '<tr><td>' + cart + '</td>' + CAMPOS_US.map(function (c) {
+            return '<td><input data-us="' + r[0] + '|' + cart + '|' + c[0] + '" inputmode="decimal" autocomplete="off" aria-label="' + r[1] + ', cartucho ' + cart + ', ' + c[1] + '"></td>';
+          }).join('') + '</tr>';
+        }).join('') + '</tbody></table></div>';
+    }).join('');
+    $$('[data-rosto], [data-rosto-doc]').forEach(function (caixa) { caixa.innerHTML = svgDoRosto(); });
+
+    $$('[data-rosto]').forEach(function (caixa) {
+      var qual = caixa.getAttribute('data-rosto');
+      var svg = $('svg', caixa);
+      svg.addEventListener('click', function (e) {
+        var m = svg.getScreenCTM();
+        if (!m) return;
+        var pt = svg.createSVGPoint();
+        pt.x = e.clientX; pt.y = e.clientY;
+        var p = pt.matrixTransform(m.inverse());
+        var x = Math.round(p.x), y = Math.round(p.y);
+        if (x < 0 || y < 0 || x > 460 || y > 500) return;
+        if (qual === 'injetaveis') {
+          var musculo = $('#inj-musculo').value;
+          if (!musculo) { alert('Escolha o músculo antes de marcar o ponto.'); $('#inj-musculo').focus(); return; }
+          pontos.injetaveis.push({ x: x, y: y, musculo: musculo, unidades: $('#inj-unidades').value });
+          listarPontosInj();
+        } else {
+          pontos.ultrassom.push({ x: x, y: y });
+        }
+        atualizar();
+      });
+    });
+
+    $$('[data-desfaz]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var qual = b.getAttribute('data-desfaz');
+        pontos[qual].pop();
+        if (qual === 'injetaveis') listarPontosInj();
+        atualizar();
+      });
+    });
+    $('#inj-pontos').addEventListener('input', function (e) {
+      var li = e.target.closest('li');
+      if (!li) return;
+      var p = pontos.injetaveis[+li.getAttribute('data-i')];
+      p[e.target.getAttribute('data-campo')] = e.target.value;
+      atualizar();
+    });
+    $('#inj-pontos').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-tira]');
+      if (!b) return;
+      pontos.injetaveis.splice(+b.getAttribute('data-tira'), 1);
+      listarPontosInj();
+      atualizar();
+    });
+  }
+
+  function dados(alvo, pares) {
+    var el = $(alvo);
+    el.innerHTML = pares.filter(function (p) { return p[1]; }).map(function (p) { return '<dt>' + p[0] + '</dt><dd>' + escapar(p[1]) + '</dd>'; }).join('');
+    return el.children.length > 0;
+  }
+  function dataOuVazio(id) { var v = $('#' + id).value; return v ? dataCurta(v) : ''; }
+
+  function atualizarFichas() {
+    // Injetáveis
+    desenharPontos('injetaveis');
+    var porMusculo = {}, total = 0;
+    pontos.injetaveis.forEach(function (p) {
+      var m = porMusculo[p.musculo] || (porMusculo[p.musculo] = { pontos: 0, unidades: 0 });
+      m.pontos += 1; m.unidades += numero(p.unidades); total += numero(p.unidades);
+    });
+    var linhas = MUSCULOS.filter(function (m) { return porMusculo[m]; }).map(function (m) {
+      return '<tr><td>' + m + '</td><td>' + porMusculo[m].pontos + '</td><td>' + formatar(porMusculo[m].unidades) + '</td></tr>';
+    }).join('');
+    $('#doc-inj-musculos').innerHTML = linhas
+      ? linhas + '<tr><td><strong>Total</strong></td><td><strong>' + pontos.injetaveis.length + '</strong></td><td><strong>' + formatar(total) + ' U</strong></td></tr>'
+      : '<tr><td colspan="3">Nenhum ponto marcado</td></tr>';
+    $('#inj-total').textContent = pontos.injetaveis.length
+      ? pontos.injetaveis.length + (pontos.injetaveis.length === 1 ? ' ponto' : ' pontos') + ' · ' + formatar(total) + ' unidades'
+      : 'Nenhum ponto marcado';
+    dados('#doc-inj-produto', [['Profissional', valor('inj-profissional')], ['Produto', valor('inj-produto')], ['Lote', valor('inj-lote')],
+      ['Validade', dataOuVazio('inj-validade')], ['Fabricação', dataOuVazio('inj-fabricacao')], ['Diluição', valor('inj-diluicao')], ['Unidades por ml', valor('inj-uml')]]);
+    mostrarSecao('inj-tercos', dados('#doc-inj-tercos', [['Superior', valor('inj-t-sup')], ['Médio', valor('inj-t-med')], ['Inferior', valor('inj-t-inf')]]));
+    preencher('inj-retorno', dataOuVazio('inj-retorno'), '—');
+    ['inj-outras', 'inj-evolucao', 'us-obs'].forEach(function (id) { var v = valor(id); preencher(id, v); mostrarSecao(id, !!v); });
+
+    // Ultrassom
+    desenharPontos('ultrassom');
+    preencher('us-aparelho', valor('us-aparelho'), '—');
+    var disparos = 0;
+    var tabelas = REGIOES_US.map(function (r) {
+      var rows = r[2].map(function (cart) {
+        var vals = CAMPOS_US.map(function (c) { return $('[data-us="' + r[0] + '|' + cart + '|' + c[0] + '"]').value.trim(); });
+        if (!vals.some(Boolean)) return '';
+        disparos += numero(vals[2]);
+        return '<tr><td>' + cart + '</td>' + vals.map(function (v) { return '<td>' + escapar(v) + '</td>'; }).join('') + '</tr>';
+      }).join('');
+      return rows ? '<div class="doc-us-regiao"><h4>' + r[1] + '</h4><table class="doc-tabela"><thead><tr><th>Cartucho</th>' +
+        CAMPOS_US.map(function (c) { return '<th>' + c[1] + '</th>'; }).join('') + '</tr></thead><tbody>' + rows + '</tbody></table></div>' : '';
+    }).join('');
+    $('#doc-us-tabelas').innerHTML = tabelas || '<p class="doc-total">Nenhum disparo preenchido</p>';
+    $('#doc-us-total').textContent = tabelas ? 'Total de disparos: ' + formatar(disparos) : '';
+    $('#us-total').textContent = 'Total de disparos: ' + formatar(disparos);
+  }
+
   // ---------- gerar e limpar ----------
+  var TIPOS = { plano: 'Plano de cuidados', termo: 'Termo de responsabilidade', injetaveis: 'Aplicação de injetáveis', ultrassom: 'Ultrassom microfocado' };
   function nomeDoArquivo() {
-    var tipo = abaAtual === 'plano' ? 'Plano de cuidados' : 'Termo de responsabilidade';
+    var tipo = TIPOS[abaAtual];
     var p = partes($('#data').value || hojeISO());
     var nome = valor('nome').replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, ' ');
     return tipo + ' - ' + nome + ' - ' + p.d + '-' + p.m + '-' + p.a;
@@ -212,6 +373,14 @@
       alert('O plano está vazio. Preencha pelo menos um tratamento ou a avaliação.');
       return;
     }
+    if (abaAtual === 'injetaveis' && !pontos.injetaveis.length && !valor('inj-produto')) {
+      alert('A ficha está vazia. Marque os pontos no rosto ou preencha o produto.');
+      return;
+    }
+    if (abaAtual === 'ultrassom' && !pontos.ultrassom.length && !$$('[data-us]').some(function (i) { return i.value.trim(); })) {
+      alert('A ficha está vazia. Preencha os disparos ou marque as áreas no rosto.');
+      return;
+    }
     atualizar();
     var tituloOriginal = document.title;
     document.title = nomeDoArquivo();
@@ -225,6 +394,12 @@
     $('#data').value = hojeISO();
     $('#tratamentos').textContent = '';
     novoTratamento(false);
+    pontos.injetaveis = [];
+    pontos.ultrassom = [];
+    listarPontosInj();
+    $('#inj-profissional').value = 'Bárbara Sanches';
+    $('#inj-unidades').value = '2';
+    $('#inj-musculo').value = '';
     limparAssinatura('cliente');
     limparAssinatura('barbara');
     $('#nome').focus();
@@ -232,6 +407,7 @@
 
   // ---------- início ----------
   $('#data').value = hojeISO();
+  montarFichas();
   novoTratamento(false);
 
   $('.painel').addEventListener('input', function (e) {
